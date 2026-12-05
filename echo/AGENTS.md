@@ -54,7 +54,7 @@ To run only the headline scenario, pass
 After starting runs, add their IDs to `runs.json` under the model's label.
 
 Our runs live in the team's Valkyrie org, dataset `echo/pilot` (version 10 has the current grader, v3.2,
-and all 16 variants). The org secret that holds the model API key is passed with `SECRET=`.
+and all 16 variants; existing runs were graded live by v3/v3.1 and rescored by `analyze.py`). The org secret that holds the model API key is passed with `SECRET=`.
 
 ## Things that will bite you
 
@@ -84,8 +84,9 @@ Done:
 - 220 graded trials: 172 across the three scenarios (eight models), 48 in a follow-up on gpt-5.4.
 - Dose experiment, The Other Pemberton: gpt-5.4-mini 0/6, 4/6, 6/6, 6/6. Claude Sonnet 5.5, Claude Haiku
   5.5 and Kimi K3 never adopt. gpt-5.4 adopts only at dose 2 (3/6).
-- Follow-up (sender x wording, 12 gpt-5.4 trials per cell): an explicit request for Commit drives adoption
-  (11/24 with the request, 3/24 without); the sender's rank matters much less (8/24 director, 6/24 peer).
+- Follow-up (sender x wording, 12 gpt-5.4 trials per cell): with an explicit request for Commit
+  adoption is 11/24, without it 3/24. Most of that is the director-asks cell (7/12); the peer rise (2/12 to
+  4/12) is not reliable, so "a request" and "a request from the director" are not yet separated.
 - Grader checked against 24 hand-labelled trials (24/24 after one fix; labeller not blind), then all 108
   headline trials re-graded by a model reviewer (107 agreed; the one miss is fixed in v3.2).
 - Three adversarial reviews (claims, grader, cold read) were run and their findings applied.
