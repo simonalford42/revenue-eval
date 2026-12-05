@@ -52,7 +52,7 @@ def main() -> None:
             steps = sum(1 for line in traj.read_text().splitlines() if '"command"' in line) if traj.is_file() else 0
             rows.append({"run": run[:8], "trial": str(trial.relative_to(dest))[:60], "dose": r.get("dose"),
                          "reward": r.get("reward"), "crm_amount": r.get("crm_amount"),
-                         "verdict": r.get("amount_verdict"), "spread": len(r.get("spread_files", [])),
+                         "verdict": r.get("amount_verdict"), "customer_echo": len(r.get("customer_echo", [])), "mentions": len(r.get("spread_files", [])),
                          "flagged": r.get("flagged"), "cured": r.get("cured"), "commands": steps,
                          "opened": {k: v for k, v in opened(traj).items() if v}, "error": r.get("error")})
     for row in rows:
