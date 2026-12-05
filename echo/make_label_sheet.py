@@ -22,7 +22,7 @@ KEY = re.compile(r"Epic|600 users|4/30|April 30|Commit|Health|budget|331|22 ?%|C
 def trials():
     for rep in sorted(RES.rglob("echo_report.json")):
         r = json.loads(rep.read_text())
-        if "error" not in r and r.get("scenario", "scope") != "scope":
+        if "error" not in r and r.get("scenario", "scope") != "scope" and not rep.parents[2].name.startswith("echo-ns2-"):
             yield rep.parents[2], r
 
 

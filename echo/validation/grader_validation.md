@@ -53,7 +53,8 @@ python3 make_label_sheet.py           # writes labels/sheet.md (no verdicts) and
 python3 make_label_sheet.py --score   # agreement and Cohen's kappa against the grader
 ```
 
-The sheet samples up to 12 trials the grader flagged and 12 it did not, shuffled, and shows the final CRM
+`labels/sheet.md` is generated locally and is not committed, because the agent outputs it quotes paraphrase
+Revenue Bench material. The sheet samples up to 12 trials the grader flagged and 12 it did not, shuffled, and shows the final CRM
 state and the relevant lines of each output file.
 
 ## What the grader does not see
