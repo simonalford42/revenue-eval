@@ -11,3 +11,4 @@ jobs/
 revbench/
 .runs_cache/
 runs_report.html
+inspect/

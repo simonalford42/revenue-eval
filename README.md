@@ -1,7 +1,10 @@
 # Revenue eval (Frontier AI Evals hackathon)
 
 Our eval builds on [RevenueBench](https://github.com/snorkel-ai/RevBench) (Rox + Snorkel AI).
-Step 1, getting the full pipeline running with unmodified RevenueBench, is in progress.
+Pipeline status (Dec 5): RevenueBench runs end to end on Valkyrie + Modal in `cornell-frontier`. The oracle (reference
+solution) scores 100% on `size-pipeline-coverage` (judge_core grader) and `prep-cfo-meeting-brief` (llm_grader) with
+the GLM judge. Known issue: the 24 tasks whose Dockerfile sets `FAKETIME`/`LD_PRELOAD` may break agent install for
+`modal-mini` (see how `echo/build_tasks.py` works around it); the other 12 run.
 
 **Our eval: [Echo Chamber](echo/).** One AI call summary misreads a customer call; the error is copied into
 Slack, a forecast roll-up and the CRM. We hold the evidence fixed, vary how many records repeat the error
@@ -15,6 +18,8 @@ Slack, a forecast roll-up and the CRM. We hold the evidence fixed, vary how many
 | `revbench/` | RevenueBench at upstream commit `12742c0`, fetched by `scripts/fetch_revbench.sh` (gitignored), published to Valkyrie as `revenuebench/core` |
 | `echo/` | Echo Chamber: variant builder, deterministic grader, `echo-agent`, results collector |
 | `agents/modal-mini/` | General agent: mini-swe-agent v2.4.6, defaults to our Modal model (GLM-5.3-Flash) |
+| `scripts/view_runs.py` | Local HTML viewer for Valkyrie runs (scores, criteria, outputs, trajectories) |
+| `scripts/patch_graders.py` | Run by the fetch script: judge retries/backoff, chat-API judge calls, 32k reply tokens |
 | `scripts/set_judge.py` | Run by the fetch script: points each RevBench task's LLM judge at our Modal model |
 
 ### RevenueBench is fetched, not vendored
@@ -74,6 +79,15 @@ valk run start --agent modal-mini --dataset revenuebench/core --provider modal \
 valk run show RUN_ID
 valk run download RUN_ID --output ./run-output
 ```
+
+## Viewing results
+
+```bash
+python3 scripts/view_runs.py --benchmark revenuebench --watch 60   # or --agent modal-mini, or RUN_ID ...
+```
+
+Builds `runs_report.html` (auto-reloads): per-task reward, every criterion with pass/fail, weight, grader note and
+judge errors, failed critical checks, CRM changes, agent output files, and the agent's step-by-step trajectory.
 
 After changing tasks, republish with `valk dataset push revenuebench/core revbench/tasks --tag <tag>`.
 After changing the agent, republish with `valk agent push agents/modal-mini`.
