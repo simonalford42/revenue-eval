@@ -1,0 +1,24 @@
+# Team agent: mini-swe-agent (v2.4.6, from vals-ai/public-agent-registry) calling an
+# OpenAI-compatible endpoint, e.g. a Modal Model API.
+#   --model     openai/<exact model name from the Modal request example>
+#   -k base_url https://<modal-model-api-url>/v1
+name: modal-mini
+install_cmd: bash setup.sh
+run_cmd: >-
+  mini-swe-agent-run "{problem_statement_path}" --model "{model}" --config "{config}"
+  --base-url "{base_url}" --cost-limit "{cost_limit}" --step-limit "{step_limit}"
+  --cost-tracking "{cost_tracking}"
+final_output: /logs/mini_swe_agent
+output_artifacts:
+  - {path: mini_swe_agent/trajectory.json, source: /logs/mini_swe_agent/trajectory.json, required: false}
+  - {path: mini_swe_agent/summary.json, source: /logs/mini_swe_agent/summary.json, required: false}
+secrets:
+  OPENAI_API_KEY: modal-model-key
+defaults:
+  model: {type: str, required: true, description: "litellm model name, e.g. openai/<modal-model-name>"}
+kwargs:
+  base_url: {type: str, required: false, default: "", description: "OpenAI-compatible base URL ending in /v1 (Modal Model API service URL + /v1)"}
+  config: {type: str, required: false, default: "mini.yaml", description: "mini-swe-agent config"}
+  cost_limit: {type: str, required: false, default: "0", description: "USD; 0 disables (litellm has no prices for Modal models)"}
+  step_limit: {type: str, required: false, default: "150", description: "Max agent steps"}
+  cost_tracking: {type: str, required: false, default: "ignore_errors", description: "ignore_errors for models litellm has no price for"}

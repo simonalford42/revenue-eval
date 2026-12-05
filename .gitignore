@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+modal.json
+*credentials*.json
+run-output/
+results-*.json
+jobs/
