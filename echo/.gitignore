@@ -1,4 +1,7 @@
+# Generated from RevBench, which asks that its tasks not be republished.
 vendor/
 tasks/
-results/
+results/*/
 __pycache__/
+*.pyc
+.DS_Store

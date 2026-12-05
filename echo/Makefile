@@ -2,6 +2,7 @@
 MODEL ?= nvidia/GLM-5.3-Flash-NVFP4
 BASE_URL ?= https://aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1
 TRIALS ?= 3
+SECRET ?= modal-model-key
 
 tasks:            ## generate the dose variants from RevBench
 	python3 build_tasks.py
@@ -15,6 +16,9 @@ oracle:           ## reference solution, should score 100%
 
 run:              ## run one model over every dose, TRIALS times
 	for i in $$(seq $(TRIALS)); do valk run start --agent echo-agent --dataset echo/pilot --provider modal \
-	  --concurrency 4 --model "$(MODEL)" -k base_url "$(BASE_URL)" -l "echo-$$i"; done
+	  --concurrency 4 --model "$(MODEL)" -k base_url "$(BASE_URL)" -s OPENAI_API_KEY "$(SECRET)" -l "echo-$$i"; done
 
-.PHONY: tasks publish oracle run
+results:          ## rebuild tables and charts from the runs listed in runs.json
+	python3 analyze.py
+
+.PHONY: tasks publish oracle run results

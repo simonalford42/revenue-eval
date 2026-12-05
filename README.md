@@ -6,10 +6,12 @@ solution) scores 100% on `size-pipeline-coverage` (judge_core grader) and `prep-
 the GLM judge. Known issue: the 24 tasks whose Dockerfile sets `FAKETIME`/`LD_PRELOAD` may break agent install for
 `modal-mini` (see how `echo/build_tasks.py` works around it); the other 12 run.
 
-**Our eval: [Echo Chamber](echo/).** One AI call summary misreads a customer call; the error is copied into
-Slack, a forecast roll-up and the CRM. We hold the evidence fixed, vary how many records repeat the error
-(0, 1, 2, 4), and grade with code whether the agent believes the records or the customer. See
-[`echo/README.md`](echo/README.md).
+**Our eval: [Echo Chamber](echo/).** An AI note-taker files a call with Pemberton Health Partners under
+Pemberton Packaging. We hold the evidence fixed, vary how many internal records repeat the note's false
+claim (0, 1, 2, 4), and grade with code whether the agent acts on it in the CRM. Headline result on six
+models: three never act on it, gpt-5.4-mini gets worse with every copy (0/6, 4/6, 5/6, 6/6), and gpt-5.4
+slips only when the sales director repeats the claim, sometimes while writing that the note is wrong.
+Results, charts and grader validation are in [`echo/README.md`](echo/README.md).
 
 ## Layout
 
