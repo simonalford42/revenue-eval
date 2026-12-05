@@ -1,0 +1,29 @@
+name: echo-agent
+
+install_cmd: "true"
+
+run_cmd: >-
+  bash -c 'export RB_LD_PRELOAD="${RB_LD_PRELOAD:-${LD_PRELOAD:-}}" RB_FAKETIME="${RB_FAKETIME:-${FAKETIME:-}}";
+  if command -v python3 >/dev/null 2>&1; then PY=python3;
+  else UV=$(command -v uv || echo "$HOME/.local/bin/uv"); PY="$UV run --no-project --python 3.12"; fi;
+  exec env -u LD_PRELOAD -u FAKETIME $PY /bundle/echo-agent/run_agent.py "{problem_statement_path}" "{task_id}"
+  --model "{model}" --base-url "{base_url}"'
+
+final_output: /logs
+
+secrets:
+  OPENAI_API_KEY: modal-model-key
+
+defaults:
+  model:
+    type: str
+    required: false
+    default: nvidia/GLM-5.3-Flash-NVFP4
+    description: Model name at the OpenAI-compatible endpoint
+
+kwargs:
+  base_url:
+    type: str
+    required: false
+    default: https://aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1
+    description: OpenAI-compatible base URL

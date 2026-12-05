@@ -3,11 +3,17 @@
 Our eval builds on [RevenueBench](https://github.com/snorkel-ai/RevBench) (Rox + Snorkel AI).
 Step 1, getting the full pipeline running with unmodified RevenueBench, is in progress.
 
+**Our eval: [Echo Chamber](echo/).** One AI call summary misreads a customer call; the error is copied into
+Slack, a forecast roll-up and the CRM. We hold the evidence fixed, vary how many records repeat the error
+(0, 1, 2, 4), and grade with code whether the agent believes the records or the customer. See
+[`echo/README.md`](echo/README.md).
+
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `revbench/` | Vendored RevenueBench at upstream commit `12742c0`, published to Valkyrie as `revenuebench/core` |
+| `echo/` | Echo Chamber: variant builder, deterministic grader, `echo-agent`, results collector |
 | `agents/modal-mini/` | Team agent: mini-swe-agent v2.4.6 calling an OpenAI-compatible model (a Modal Model API) |
 
 ### Changes from upstream RevBench

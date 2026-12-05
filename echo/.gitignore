@@ -1,0 +1,4 @@
+vendor/
+tasks/
+results/
+__pycache__/
