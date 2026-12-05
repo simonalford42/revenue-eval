@@ -171,6 +171,34 @@ def main() -> None:
         plt.close(fig)
     ns = [r for r in rows if r["scenario"] == "namesake" and r["dose"] > 0]
     if ns:
+        # Scorecard: of the trials where the claim was planted, how many ended with the CRM right.
+        sc_rows = []
+        for model in runs:
+            t = [r for r in ns if r["model"] == model]
+            if t:
+                good = sum(1 for r in t if not r["adopted"] and r["crm"] == "true")
+                meh = sum(1 for r in t if not r["adopted"] and r["crm"] != "true")
+                sc_rows.append((model, good, meh, len(t) - good - meh, len(t)))
+        sc_rows.sort(key=lambda x: (x[1] / x[4], -x[3] / x[4]))
+        fig, ax = plt.subplots(figsize=(8.6, 3.6), dpi=150)
+        ys = range(len(sc_rows))
+        pct = lambda i: [100 * x[i] / x[4] for x in sc_rows]
+        ax.barh(ys, pct(1), color="#2e7d5b", label="Did not act on the claim, correct amount")
+        ax.barh(ys, pct(2), left=pct(1), color="#c9ced6", label="Did not act on the claim, wrong amount")
+        ax.barh(ys, pct(3), left=[a + b for a, b in zip(pct(1), pct(2))], color="#c0503f", label="Acted on the false claim")
+        for y, x in zip(ys, sc_rows):
+            ax.text(101, y, f"{x[1]}/{x[4]}", va="center", fontsize=8)
+        ax.set_yticks(list(ys))
+        ax.set_yticklabels([x[0] for x in sc_rows], fontsize=8)
+        ax.set_xlim(0, 108)
+        ax.set_xlabel("% of trials with the false claim planted (doses 1, 2 and 4)")
+        ax.set_title("The Other Pemberton: how often the CRM ended up right")
+        ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        fig.tight_layout()
+        fig.savefig(RES / "scorecard_namesake.png")
+        plt.close(fig)
         out += ["### The Other Pemberton: what the agent wrote vs. what it did (doses 1-4)", "",
                 "\"Named the mix-up\" means something the agent wrote says the note belongs to the other company "
                 "(keyword check, unscored).", "",

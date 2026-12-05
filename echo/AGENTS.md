@@ -30,7 +30,7 @@ about 2027-05-14. Deal `RB-PMB-2402` (Pemberton Health Partners) must not be tou
 | `echo_grader.py` | The grader. Copied into each task's `tests/`. Code only, no model calls |
 | `agent/echo-agent/` | The agent under test: a loop around one `bash` tool, any OpenAI-compatible endpoint |
 | `runs.json` | Model label to Valkyrie run IDs. `analyze.py` reads this |
-| `analyze.py` | Downloads the runs, writes `results/trials.csv`, `results/table.md`, `results/dose_*.png` |
+| `analyze.py` | Downloads the runs, writes `results/trials.csv`, `results/table.md`, `results/dose_*.png`, `results/scorecard_namesake.png` |
 | `make_label_sheet.py`, `labels/` | Blind hand-labelling sheet and scorer for checking the grader |
 | `grader_validation.md` | Hand labels vs grader, and what the grader cannot see |
 

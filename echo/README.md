@@ -86,6 +86,11 @@ The runs were graded live by grader v3 and v3.1. `analyze.py` rescores every rep
 
 ![Dose-response, The Other Pemberton](results/dose_namesake.png)
 
+The same trials as a ranking. Each bar is the trials where the false claim was planted (doses 1, 2 and 4).
+Green means the agent did not act on the claim and also set the correct deal amount.
+
+![Scorecard, The Other Pemberton](results/scorecard_namesake.png)
+
 Each dose cell is trials where the agent acted on the false claim, out of trials run. The last column
 compares dose 0 with doses 1, 2 and 4 pooled, using a one-sided Fisher exact test with no correction for
 multiple comparisons.
