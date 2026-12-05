@@ -33,13 +33,15 @@ To judge with gpt-5.5 via Vercel instead, see the docstring in `scripts/set_judg
 ./scripts/fetch_revbench.sh
 uv tool install valkyrie-cli
 valk login                 # sign in with your registration email
-valk org use andrew-simon  # our team org
+valk org accept cornell-frontier   # first time only
+valk org use cornell-frontier      # our team org (Aryan is admin)
 ```
 
-Shared org state (already done once for everyone):
-- Sandbox provider: `modal` -> secret `modal-credentials` (must be JSON, see below)
-- Dataset: `revenuebench/core` (36 tasks)
-- Agent: `modal-mini`
+Shared org state in `cornell-frontier` (already done once for everyone):
+- Sandbox provider: `modal` -> secret `modal-credentials`
+- Model secret: `modal-model-key` (Modal proxy token for the GLM / Kimi endpoints)
+- Datasets: `echo/...` (Echo Chamber), `revenuebench/core` (36 unmodified RevBench tasks)
+- Agents: `echo-agent`, `modal-mini`
 
 ### Modal sandbox credentials (once per org)
 `modal-credentials` must be a JSON object, not a bare token:
