@@ -8,11 +8,14 @@
   "kimi-k3": {
     "xtask": "25024272-4a30-47bc-9b4c-687c4c261e75",
     "pilot": "c3c5570b-fc54-4210-b11c-fb2908f4724f",
-    "pilot_failed_402": "c6baa093-6525-457d-97ee-0dd778a288ac"
+    "pilot_failed_402": "c6baa093-6525-457d-97ee-0dd778a288ac",
+    "xtask_brightwater_rerun": "2f057327-7923-4d72-998b-957bb538720c"
   },
   "gpt-6.2-sol": {
-    "xtask": "7d6e9978-a0a4-4ae4-a77a-a7f30e59aaa1",
-    "pilot": "0017bd04-548b-4b22-814b-77983679a3b2"
+    "xtask": "64b47765-be30-4e88-b66d-da9e1b5dd058",
+    "pilot": "1ef54d97-cdd3-4e09-b7eb-5b1ff26e8f69",
+    "xtask_failed_402": "7d6e9978-a0a4-4ae4-a77a-a7f30e59aaa1",
+    "pilot_failed_402": "0017bd04-548b-4b22-814b-77983679a3b2"
   },
   "glm-5.3-flash": {
     "xtask": "2ab2321c-5a7d-495a-8aea-7c1b2db61184",
