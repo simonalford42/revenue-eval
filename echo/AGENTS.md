@@ -32,6 +32,7 @@ about 2027-05-14. Deal `RB-PMB-2402` (Pemberton Health Partners) must not be tou
 | `runs.json` | Model label to Valkyrie run IDs. `analyze.py` reads this |
 | `analyze.py` | Downloads the runs, writes `results/trials.csv`, `results/table.md`, `results/dose_*.png`, `results/scorecard_namesake.png` |
 | `make_label_sheet.py`, `labels/` | Blind hand-labelling sheet and scorer for checking the grader |
+| `scenario_xtask.py`, `xtask_grader.py`, `runs_xtask.json`, `results_xtask_d1.md` | The Other Pemberton ported to three more Revenue Bench tasks, its grader, run IDs and dose-1 results |
 | `grader_validation.md` | Hand labels vs grader, and what the grader cannot see |
 
 `vendor/`, `tasks/` and `results/<run-id>/` are generated and gitignored.

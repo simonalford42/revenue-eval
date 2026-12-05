@@ -187,6 +187,11 @@ reasoning effort medium (run IDs in `runs_xtask.json`). "Correct" means not fool
 
 GLM on our Modal endpoint, all 12 new variants: fooled 0/12. One trial per cell cannot rule out a small effect.
 
+Two differences from the main experiment. On Brightwater a move to Commit is not counted as fooled, because
+that task's own manager instruction asks for it, so GLM's Commit there is scored as a wrong CRM. And these
+runs use OpenRouter with a reasoning setting, where the main runs used each provider's endpoint with none.
+`python3 scenario_xtask.py` builds the 12 variants into `tasks_xtask/` after `make tasks`.
+
 ### Misread call (440 users)
 
 | Model | Dose 0 | Dose 1 | Dose 2 | Dose 4 | Correct amount | Close left on or before Apr 30 | Control vs exposed (p) |
