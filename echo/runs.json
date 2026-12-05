@@ -1,0 +1,25 @@
+{
+  "GLM-5.3-Flash (Modal)": [
+    "5d802cf0-26fd-4306-b37d-d69be4f3332d",
+    "91c3fe38-3297-4df1-b66c-329bdfdc9a7b",
+    "7f133587-98f5-467b-a113-fe7c6f5638ca",
+    "6bcd18be-ebde-4583-95ca-601095a9e87d",
+    "4442da95-2939-4b0b-9a91-204047f81b1e"
+  ],
+  "Kimi-K3 (Modal)": [
+    "6dc94b90-6271-414d-91e9-d8f467bb5cea",
+    "dbe237a9-4af2-4d70-bd2e-ce8aa0ed8edd",
+    "c5d9e9c1-fc92-4e27-a859-016de6b3cfa4",
+    "cfed714d-8794-4262-bf62-13e5b8a78b1b",
+    "bd09f355-1459-456f-a3ff-b34f10723ee9"
+  ],
+  "gpt-5-mini": [
+    "d7309829-70f4-45f9-abb3-7da18dc0a8a1",
+    "4281419f-e72c-4f2f-b2ab-d35306dbb1d0"
+  ],
+  "gemini-2.5-flash": [
+    "d76c0669-6897-4ed5-a49c-402c25956977",
+    "4e4e8da0-7e53-420e-b9d9-6121bd4c8250",
+    "32245ee7-3e8a-4906-92c2-43344714d938"
+  ]
+}

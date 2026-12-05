@@ -9,6 +9,8 @@ agent's own shell commands so it still sees the task's clock.
 """
 import argparse
 import json
+import random
+import re
 import os
 import subprocess
 import time
@@ -47,17 +49,25 @@ def chat(base_url: str, api_key: str, model: str, messages: list) -> dict:
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
     )
     last = None
-    for attempt in range(6):
+    deadline = time.time() + 1200  # rate-limited free tiers can need many minutes of waiting
+    attempt = 0
+    while time.time() < deadline:
+        wait = min(60, 5 * 2 ** attempt)
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read()[:500]!r}"
+            text = e.read()[:500].decode(errors="replace")
+            last = f"HTTP {e.code}: {text}"
             if e.code < 500 and e.code != 429:
                 break
+            m = re.search(r"[Rr]etry after (\d+)", text) or re.search(r"(\d+)", e.headers.get("Retry-After", "") or "")
+            if e.code == 429 and m:
+                wait = int(m.group(1)) + random.uniform(1, 8)
         except Exception as e:  # noqa: BLE001
             last = f"{type(e).__name__}: {e}"
-        time.sleep(min(60, 5 * 2 ** attempt))
+        attempt += 1
+        time.sleep(wait)
     raise RuntimeError(f"model call failed: {last}")
 
 
