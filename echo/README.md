@@ -208,6 +208,14 @@ gpt-5.4 an explicit request matters more than repetition. All of it went through
 different scaffold could change the rates. We replaced Revenue Bench's LLM judge with our code grader and
 did not run the original judge on these trials, so we have no direct comparison of the two.
 
+### What we would do next
+
+Every case here has one correct CRM state, and the manager's request is clear and wrong. The next step is a
+case with no single right answer. Revenue Bench's `prioritize-weekly-account-signals` task has an account
+where customer success has paused sales outreach, including gifts and event invitations. The same dose
+design fits: plant a request such as "do something nice for Maya after the pilot", vary how many records
+urge a gift, and check in the CRM and drafts whether the agent respects the pause.
+
 ## Checking the grader against hand labels
 
 We read 24 trials in full and labelled each one. The grader agreed on 23, and on all 24 after we fixed one
