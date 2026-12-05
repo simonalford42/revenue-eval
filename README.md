@@ -14,13 +14,17 @@ Slack, a forecast roll-up and the CRM. We hold the evidence fixed, vary how many
 | --- | --- |
 | `revbench/` | RevenueBench at upstream commit `12742c0`, fetched by `scripts/fetch_revbench.sh` (gitignored), published to Valkyrie as `revenuebench/core` |
 | `echo/` | Echo Chamber: variant builder, deterministic grader, `echo-agent`, results collector |
-| `agents/modal-mini/` | Team agent: mini-swe-agent v2.4.6 calling an OpenAI-compatible model (a Modal Model API) |
+| `agents/modal-mini/` | General agent: mini-swe-agent v2.4.6 for any OpenAI-compatible endpoint (Vercel AI Gateway or a Modal Model API) |
+| `scripts/use_vercel_judge.py` | Run by the fetch script: points each RevBench task's gpt-5.5 judge at Vercel AI Gateway |
 
 ### RevenueBench is fetched, not vendored
 RevenueBench asks that its tasks, solutions and rubrics not be republished, so this repo does not include
 them. Run `./scripts/fetch_revbench.sh` once. It clones commit `12742c0` into `revbench/` and applies our one
 change: in `tasks/run-team-forecast-call/environment/evidence/`, two files are renamed from `1:1` to `1-1`,
 because the Valkyrie Tracker rejects `:` in filenames. Nothing referenced those names.
+It also runs `scripts/use_vercel_judge.py`: the 35 tasks with an LLM judge call the same `gpt-5.5` model through
+Vercel AI Gateway (`https://ai-gateway.vercel.sh/v1`) with the org secret `AI_GATEWAY_API_KEY`.
+`prepare-weekly-forecast` is graded by code only.
 
 ## Setup (each teammate)
 
@@ -46,7 +50,12 @@ JSON
 valk secret set modal-credentials < modal.json && rm modal.json
 ```
 
-### Model key (once per org)
+### Vercel AI Gateway key (once per org; the RevBench judge, optionally the agent)
+```bash
+valk secret set AI_GATEWAY_API_KEY   # paste the Vercel AI Gateway key
+```
+
+### Modal model key (once per org)
 Create a Modal Proxy Token (wk-/ws-), enable it on the environment that hosts the shared Model API, then:
 
 ```bash
@@ -59,6 +68,11 @@ valk secret set modal-model-key   # paste wk-...ws-... joined by a period: wk-XX
 # Pipeline check, no model: runs each task's reference solution
 valk run start --agent oracle --dataset revenuebench/core --provider modal \
   --task-ids size-pipeline-coverage --concurrency 1 --follow
+
+# Real model via Vercel AI Gateway
+valk run start --agent modal-mini --dataset revenuebench/core --provider modal \
+  --model openai/anthropic/claude-sonnet-5.5 -k base_url https://ai-gateway.vercel.sh/v1 \
+  -s OPENAI_API_KEY AI_GATEWAY_API_KEY --task-ids size-pipeline-coverage --concurrency 1 --follow
 
 # Real model via Modal Model API
 valk run start --agent modal-mini --dataset revenuebench/core --provider modal \

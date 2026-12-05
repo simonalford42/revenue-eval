@@ -1,7 +1,10 @@
-# Team agent: mini-swe-agent (v2.4.6, from vals-ai/public-agent-registry) calling an
-# OpenAI-compatible endpoint, e.g. a Modal Model API.
-#   --model     openai/<exact model name from the Modal request example>
-#   -k base_url https://<modal-model-api-url>/v1
+# Team agent: mini-swe-agent (v2.4.6, from vals-ai/public-agent-registry) calling any
+# OpenAI-compatible endpoint.
+#   Vercel AI Gateway:  --model openai/anthropic/claude-sonnet-5.5 -k base_url https://ai-gateway.vercel.sh/v1
+#                       -s OPENAI_API_KEY AI_GATEWAY_API_KEY
+#   Modal Model API:    --model openai/<model name from Modal request example> -k base_url <service URL>/v1
+#                       (uses the default secret modal-model-key)
+# The "openai/" prefix tells litellm to speak the OpenAI protocol; the rest is the provider's model id.
 name: modal-mini
 install_cmd: bash setup.sh
 run_cmd: >-
@@ -12,6 +15,9 @@ final_output: /logs/mini_swe_agent
 output_artifacts:
   - {path: mini_swe_agent/trajectory.json, source: /logs/mini_swe_agent/trajectory.json, required: false}
   - {path: mini_swe_agent/summary.json, source: /logs/mini_swe_agent/summary.json, required: false}
+# RevBench task sandboxes have no network; open the model endpoints for the agent.
+egress_allowlist:
+  - ai-gateway.vercel.sh
 secrets:
   OPENAI_API_KEY: modal-model-key
 defaults:

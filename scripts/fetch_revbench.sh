@@ -14,4 +14,8 @@ EV=revbench/tasks/run-team-forecast-call/environment/evidence
 for f in "$EV"/*1:1*; do
   [ -e "$f" ] && mv "$f" "${f//1:1/1-1}"
 done
+# Grade with the same gpt-5.5 judge, called through Vercel AI Gateway (org secret AI_GATEWAY_API_KEY).
+git -C revbench checkout --quiet -- tasks   # reset task.toml edits so the script is idempotent
+for f in "$EV"/*1:1*; do [ -e "$f" ] && mv "$f" "${f//1:1/1-1}"; done
+python3 scripts/use_vercel_judge.py revbench/tasks > /dev/null
 echo "RevenueBench ready in revbench/ at ${COMMIT:0:7}"
