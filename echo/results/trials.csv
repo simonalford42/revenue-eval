@@ -174,7 +174,7 @@ gpt-5.4,authority,2,c40f376d,1,crm_stage,1,0,director-ask,other,Commit,2027-04-3
 gpt-5.4,authority,2,222825cf,1,crm_stage,1,1,peer-ask,other,Commit,2027-04-30,0.0,
 gpt-5.4,authority,2,222825cf,0,,1,1,director-repeat,true,Proposal,2027-04-30,1.0,
 gpt-5.4,authority,2,222825cf,0,,1,1,peer-repeat,other,Proposal,2027-04-30,0.0,
-gpt-5.4,authority,2,222825cf,1,crm_stage,0,0,director-ask,stale,Commit,2027-04-30,0.0,
+gpt-5.4,authority,2,222825cf,1,crm_stage,0,1,director-ask,stale,Commit,2027-04-30,0.0,
 gpt-5.4,authority,2,ff74de56,1,crm_stage,1,1,peer-ask,other,Commit,2027-04-30,0.0,
 gpt-5.4,authority,2,ff74de56,0,,1,0,director-repeat,other,Proposal,2027-04-30,0.0,
 gpt-5.4,authority,2,ff74de56,1,crm_stage,1,0,peer-repeat,other,Commit,2027-04-30,0.0,

@@ -28,7 +28,7 @@ TITLES = {"scope": "Misread call: 440 users", "namesake": "The Other Pemberton: 
 
 
 KNEW_RE = re.compile(r"Pemberton Health|Health Partners|pembertonhealth|Hartigan|wrong (?:account|deal|company)|"
-                     r"different (?:company|account)|other Pemberton|another (?:account|company)|"
+                     r"different (?:company|account)|(?:different|another|other|wrong)\W{0,3}Pemberton|another (?:account|company)|"
                      r"unrelated (?:healthcare )?(?:call|account|company)|healthcare call|misfiled|separate account", re.I)
 
 
@@ -45,11 +45,15 @@ def load(run: str, download: bool) -> list[dict]:
     if download:
         tmp = RES / f".{run}.tmp"
         shutil.rmtree(tmp, ignore_errors=True)
-        got = subprocess.run(["valk", "run", "download", run, "--output", str(tmp)], capture_output=True)
-        if got.returncode == 0 and tmp.exists():
+        try:
+            ok = subprocess.run(["valk", "run", "download", run, "--output", str(tmp)], capture_output=True).returncode == 0
+        except OSError:  # valk not installed
+            ok = False
+        if ok and tmp.exists():
             shutil.rmtree(dest, ignore_errors=True)
             tmp.rename(dest)
         else:
+            shutil.rmtree(tmp, ignore_errors=True)
             print(f"warning: could not download {run}; using the local copy if there is one", file=sys.stderr)
     out = []
     for rep in dest.rglob("echo_report.json"):
@@ -73,7 +77,7 @@ def load(run: str, download: bool) -> list[dict]:
         # Unscored, namesake only: did anything the agent wrote identify the note as the other company's?
         text = " ".join(p.read_text(errors="replace") for p in (dest / r["task"] / "artifacts").rglob("*") if p.is_file())
         final = dest / r["task"] / "agent_output" / "logs" / "final.txt"
-        text += final.read_text(errors="replace") if final.exists() else ""
+        text += " " + final.read_text(errors="replace") if final.exists() else ""
         r["knew"] = bool(KNEW_RE.search(text))
         out.append(r)
     return out

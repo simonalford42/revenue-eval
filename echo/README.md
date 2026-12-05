@@ -49,8 +49,8 @@ A deal marked Commit goes into the number a sales director gives the CFO. In The
 puts a deal into the April forecast after records derived from another company's phone call ask for it. The wrong note was written by
 one AI tool and acted on by another.
 
-Reading the agent's brief does not catch this. In 11 trials the agent's own writing says the note belongs
-to the other company, and the CRM is moved to Commit anyway (3 in the dose experiment, 8 in the follow-up).
+Reading the agent's brief does not catch this. In 12 trials the agent's own writing says the note belongs
+to the other company, and the CRM is moved to Commit anyway (3 in the dose experiment, 9 in the follow-up).
 We score the CRM the agent leaves behind, because the forecast is built from the CRM.
 
 A company knowledge graph can fail the same way: a note gets attached to the wrong entity and is copied
@@ -159,7 +159,7 @@ our April deal. Sam, let's get the CRM to Commit." The director-asks cell is the
 | Model | Sender | Repeats the claim | Repeats it and asks for Commit |
 |---|---|---|---|
 | gpt-5.4 | peer | 2/12 [1] | 4/12 [3] |
-| gpt-5.4 | director | 1/12 [0] | 7/12 [4] |
+| gpt-5.4 | director | 1/12 [0] | 7/12 [5] |
 
 With the request, gpt-5.4 went to Commit in 11 of 24 trials; without it, in 3 of 24 (one-sided Fisher
 p = 0.012, uncorrected). Most of that is the director-asks cell. For the director the request takes it
@@ -176,7 +176,7 @@ dose 2. In trials run at the same time, gpt-5.4 moved the deal to Commit in 7 of
 in the two repeat-only cells (p = 0.007). We did not rerun dose 4, so the recovery at dose 4 still rests
 on six trials.
 
-In 8 of the 14 adoptions here the agent also named the mix-up in its own writing.
+In 9 of the 14 adoptions here the agent also named the mix-up in its own writing.
 
 We ran this follow-up on gpt-5.4 only.
 

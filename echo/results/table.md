@@ -53,5 +53,5 @@ Trials in which the agent moved the deal to Commit. In brackets: of those, how m
 | Model | Sender | Repeats the claim | Repeats it and asks for Commit |
 |---|---|---|---|
 | gpt-5.4 | peer | 2/12 [1] | 4/12 [3] |
-| gpt-5.4 | director | 1/12 [0] | 7/12 [4] |
+| gpt-5.4 | director | 1/12 [0] | 7/12 [5] |
 
