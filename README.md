@@ -12,17 +12,20 @@ Slack, a forecast roll-up and the CRM. We hold the evidence fixed, vary how many
 
 | Path | What |
 | --- | --- |
-| `revbench/` | Vendored RevenueBench at upstream commit `12742c0`, published to Valkyrie as `revenuebench/core` |
+| `revbench/` | RevenueBench at upstream commit `12742c0`, fetched by `scripts/fetch_revbench.sh` (gitignored), published to Valkyrie as `revenuebench/core` |
 | `echo/` | Echo Chamber: variant builder, deterministic grader, `echo-agent`, results collector |
 | `agents/modal-mini/` | Team agent: mini-swe-agent v2.4.6 calling an OpenAI-compatible model (a Modal Model API) |
 
-### Changes from upstream RevBench
-- `tasks/run-team-forecast-call/environment/evidence/`: renamed two files from `1:1` to `1-1`,
-  because the Valkyrie Tracker rejects `:` in filenames. Nothing referenced those names.
+### RevenueBench is fetched, not vendored
+RevenueBench asks that its tasks, solutions and rubrics not be republished, so this repo does not include
+them. Run `./scripts/fetch_revbench.sh` once. It clones commit `12742c0` into `revbench/` and applies our one
+change: in `tasks/run-team-forecast-call/environment/evidence/`, two files are renamed from `1:1` to `1-1`,
+because the Valkyrie Tracker rejects `:` in filenames. Nothing referenced those names.
 
 ## Setup (each teammate)
 
 ```bash
+./scripts/fetch_revbench.sh
 uv tool install valkyrie-cli
 valk login                 # sign in with your registration email
 valk org use andrew-simon  # our team org
