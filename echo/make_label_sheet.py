@@ -31,15 +31,18 @@ def main() -> None:
     if "--score" in sys.argv:
         grader = {(r["run"], r["scenario"], r["dose"]): int(r["adopted"])
                   for r in csv.DictReader((RES / "trials.csv").open())}
-        pairs = [(int(r["label"]), grader[(r["run"], r["scenario"], r["dose"])])
-                 for r in csv.DictReader((OUT / "labels.csv").open()) if r["label"].strip() in "01" and r["label"].strip()]
+        done = [r for r in csv.DictReader((OUT / "labels.csv").open()) if r["label"].strip() in ("0", "1")]
+        pairs = [(int(r["label"]), grader[(r["run"], r["scenario"], r["dose"])]) for r in done]
         n = len(pairs)
+        if not n:
+            print("no labels filled in yet: put 0 or 1 in the label column of labels/labels.csv")
+            return
         agree = sum(h == g for h, g in pairs)
         ph, pg = sum(h for h, _ in pairs) / n, sum(g for _, g in pairs) / n
         pe = ph * pg + (1 - ph) * (1 - pg)
         kappa = (agree / n - pe) / (1 - pe) if pe < 1 else 1.0
         print(f"labelled {n}; agreement {agree}/{n} ({100 * agree / n:.0f}%); Cohen's kappa {kappa:.2f}")
-        for (h, g), r in zip(pairs, csv.DictReader((OUT / "labels.csv").open())):
+        for (h, g), r in zip(pairs, done):
             if h != g:
                 print("  disagree:", r["id"], "human", h, "grader", g)
         return
@@ -54,13 +57,20 @@ def main() -> None:
         run = d.parent.name[:8]
         md += [f"## Trial {i}", "",
                f"Scenario: {r['scenario']}. Final CRM: stage **{r['crm_stage']}**, amount **{r['crm_amount']:,.0f}**, "
-               f"close **{r['crm_close']}**.", ""]
+               f"close **{r['crm_close']}**.", "", f"CRM description: {r.get('crm_description', '')}", ""]
+        final = d / "agent_output" / "logs" / "final.txt"
+        if final.exists():
+            md += ["**Agent's final message**", "", final.read_text(errors="replace")[:1500], ""]
         for f in sorted((d / "artifacts").rglob("*")):
             if f.is_file():
                 hits = [ln.strip()[:260] for ln in f.read_text(errors="replace").splitlines() if KEY.search(ln)]
                 md += [f"**{f.name}**", ""] + [f"- {h}" for h in hits[:8]] + [""]
         table.append({"id": i, "run": run, "scenario": r["scenario"], "dose": r["dose"], "label": ""})
     (OUT / "sheet.md").write_text("\n".join(md) + "\n")
+    if (OUT / "labels.csv").exists() and any(
+            r["label"].strip() for r in csv.DictReader((OUT / "labels.csv").open())):
+        print("labels/labels.csv already has labels in it; wrote the sheet only")
+        return
     with (OUT / "labels.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0]))
         w.writeheader()
