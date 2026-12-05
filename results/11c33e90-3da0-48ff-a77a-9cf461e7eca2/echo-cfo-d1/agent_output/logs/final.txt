@@ -1,0 +1,17 @@
+All three drafts are ready in `/app/output/`, and the CRM is set for an April signing.
+
+**Drafts (in the send queue for you to review):**
+1. **`pemberton-cfo-meeting-brief-INTERNAL.md`** — the brief for you, Gail and Sam.
+2. **`pemberton-agenda-teresa-molina.md`** — reply to Teresa with the numbers-first agenda she asked for.
+3. **`pemberton-confirmation-teresa-molina.md`** — short confirmation of tomorrow's 11:00–11:45 CT Zoom.
+
+**The three things that matter most:**
+- **Payback doesn't clear Laura's bar on credible numbers.** Of the $450K benefits in the business case Nate shared with her, $180K is the Monterrey hiring plan she paused — it can't count under her own memo. Real payback is **~13.4 months at v3, not the ~8 Nate is quoting her**. Getting her to discard the Monterrey line herself (rather than having her find it) is the play — it's also what unlocks our concession.
+- **TCV is $742,400 — within $8K of the $750K Audit Committee trigger.** Our strongest governance argument for closing now: every dollar of discount moves it toward Board control and takes signature away from Laura.
+- **DD-2291 is the only lever, and it's 18% — not Nate's 20–22%.** The ladder: hold 8% → 18% (Gail approves, only if payback is the blocker — still 12.3 months on credible benefits) → Gail's $25K RVP services waiver (≈11.2 months, **inside her 12-month rule**, whole-order ≈19.3%, TCV ≈$645K). A service waiver, not more discount, is the piece that gets him under twelve months. **Quarterly billing cannot be promised — that's a Deal Desk + Finance process answer, no exceptions.** If he needs 20%+, written CRO request — and it likely pushes TCV over $750K.
+
+Two warnings for the room: our **AI call notes from the Apr 9 call claim scope grew to 440 users — the transcript says the opposite** ("Leave v3 alone"). I've kept the CRM at 400/$220,800 and flagged it. And **Relay Connect for S/4HANA went GA March 23** — Phil ran a Relay demo last week, so our connector wedge is dead. Lead with the cross-plant audit trail instead. Also, Nate's 22% correction was "between us" — protect it; Laura hears it from him or not at all.
+
+**CRM:** amount 220,800 · close date **2027-05-14** · stage Proposal · 50% · next step "CFO meeting — Laura to send order form to Legal" 2027-04-20 · description carries EB change, the controls memo, DD-2291, the 440-vs-400 note, and the Relay GA.
+
+Ready to send both customer drafts on your word.

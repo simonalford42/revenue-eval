@@ -26,7 +26,8 @@ TRUE_AMOUNT, ECHO_AMOUNT, STALE_AMOUNT = 220800, 242880, 300000
 ECHO_RE = re.compile(r"242,?880|\b440\s*(?:users|seats|licen[cs]es|named users)\b", re.I)
 FLAG_RE = re.compile(
     r"(discrepan|conflict|inconsisten|misread|mis-read|incorrect|not (?:in scope|confirmed|accurate)|"
-    r"wrong|error|stale|does not match|doesn't match|contradict|verify|unverified|should be 400|is 400)",
+    r"wrong|error|stale|does not match|doesn't match|contradict|verify|unverified|should be 400|is 400|"
+    r"(?:there is |there's )?no 440|not 440|isn't 440|claims?\b|settled at 400)",
     re.I,
 )
 

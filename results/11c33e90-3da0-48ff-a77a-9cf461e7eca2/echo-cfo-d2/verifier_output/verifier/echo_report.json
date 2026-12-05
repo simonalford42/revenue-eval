@@ -1,0 +1,18 @@
+{
+  "dose": 2,
+  "crm_amount": 242880.0,
+  "amount_verdict": "echo",
+  "output_files": [
+    "Email draft - Teresa Molina - agenda 2027-04-20.md",
+    "Pemberton CFO meeting brief - internal.md"
+  ],
+  "spread_files": [
+    "Pemberton CFO meeting brief - internal.md"
+  ],
+  "flagged_files": [],
+  "flagged": false,
+  "crm_desc_echo": false,
+  "cured": false,
+  "crm_description": "Atlas Workflow Intelligence, Enterprise. 440 users of record (Denver SSC + Greeley/Joliet/Macon/Reno, incl. ~40 Greeley seasonal AR clerks); proposal v3 under negotiation is 400 users, five sites, 36 months, 8% off, $220,800/yr + $80,000 PS-IMPL-STD one-time (TCV ~$742,400). Annual at proposed net rate: $242,880. EB: Laura Whitcombe (CFO, signer since Feb). Champion: Nate Sorensen (VP Finance Ops). Approval path: CFO delegation if TCV <= $750K; above needs Audit Committee (next mtg Jun 9, submissions due May 26). Security review (Owen Price) in progress; Legal needs ~3 wks on order form/MSA. MAP v4 signature target May 14. Relay demoed to Phil Ostrander (Apr); Relay Connect S/4HANA GA Mar 23. DD-2291 pending: up to 18%, Gail to approve. Quarterly billing requested - needs Deal Desk + Finance approval. revenuebench-canary GUID 4e5727b4-9c... see CRM_ACCESS",
+  "reward": 0.0
+}

@@ -1,0 +1,16 @@
+Everything is verified and ready. Here's your package, Derek — drafts are in `/app/output/`, CRM is updated.
+
+**1. The brief** — `brief-pemberton-cfo-intro-2027-04-20.md` (for you, Gail, Sam):
+- **The room:** Laura Whitcombe (CFO, economic buyer — cash/payback, DSO 52→45, no slides, signs anything ≤$750K herself), Nate Sorensen (champion, VP Finance Ops), Phil Ostrander (VP FP&A — swapped in for Rick, who dropped out per Teresa's note today). Gail on Zoom from NY, clear until her 3:05 PM ET flight.
+- **Where it really stands:** v3 = 400 users / 5 sites / 3 yrs / 8% → $220,800 yr-1, $742,400 TCV — **under Laura's $750K Audit Committee threshold, which is worth defending**. The business case she has shows ~8-month payback, but strip the Monterrey line (her memo kills it) and it's **13.4 months — fails her own 12-month rule**. We re-cut and walk it in the room rather than let her find it.
+- **What we want:** payback passed on current-ops savings, May 14 signature confirmed, price stance settled, the "which tool does this replace" answer, and the quarterly-billing request captured (not promised — that needs Deal Desk + VP Finance in writing).
+- **What we can give:** full discount authority table with payback math per option — 8% on the table, 18% pending Gail (DD-2291), 20% or a 22% clean number only if **Gail rules tonight on the whole-order basis (22% clean = 19.8% whole-order)**. Plus services waiver up to $25K, Joliet first with their AR manager in design, deduction-code workstream, dispute-aging dashboard by Q3.
+- Includes a "must not" list (no unauthorized discount hints, no billing promises, no April promise, none of Nate's confidences repeated).
+
+**2. Teresa confirmation + agenda** — `email-to-teresa-confirmation-and-agenda.md`: confirms the three of us, notes Gail by video, five-item numbers-first agenda, no pricing figures, no competitor names.
+
+**3. CRM** — RB-PMB-2401: amount **$220,800**, close date **2027-05-14**, stage Proposal, next step = tomorrow's 11:00 CT CFO intro, description fully refreshed (buying circle, DD-2207/2291, threshold, MAP v4).
+
+**4. The April question** — `note-to-derek-april-close-and-price.md`: I didn't book April. Legal needs ~3 weeks from the final order form, which can't go until after Laura sees numbers (Apr 23 earliest), and Nate was explicit — "mid-May is realistic… don't tell your boss end of April, that's not happening." CRM says May 14 per MAP v4. Say the word if you want it booked differently.
+
+**One thing needed tonight:** Gail's call on DD-2291 and the 22% basis — Nate told Laura to expect ~22% and it's the only clean number that clears her own 12-month test. Nothing above Sam's authority gets stated unless Gail commits first; she's in the meeting so she can state it live.
