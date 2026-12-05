@@ -18,4 +18,5 @@ done
 git -C revbench checkout --quiet -- tasks   # reset task.toml edits so the script is idempotent
 for f in "$EV"/*1:1*; do [ -e "$f" ] && mv "$f" "${f//1:1/1-1}"; done
 python3 scripts/set_judge.py revbench/tasks "$@"
+python3 scripts/patch_graders.py revbench/tasks > /dev/null
 echo "RevenueBench ready in revbench/ at ${COMMIT:0:7}"
