@@ -1,10 +1,8 @@
-# Team agent: mini-swe-agent (v2.4.6, from vals-ai/public-agent-registry) calling any
-# OpenAI-compatible endpoint.
-#   Vercel AI Gateway:  --model openai/anthropic/claude-sonnet-5.5 -k base_url https://ai-gateway.vercel.sh/v1
-#                       -s OPENAI_API_KEY AI_GATEWAY_API_KEY
-#   Modal Model API:    --model openai/<model name from Modal request example> -k base_url <service URL>/v1
-#                       (uses the default secret modal-model-key)
-# The "openai/" prefix tells litellm to speak the OpenAI protocol; the rest is the provider's model id.
+# General agent: mini-swe-agent (v2.4.6, from vals-ai/public-agent-registry) for any OpenAI-compatible endpoint.
+# Defaults to the team's Modal Model API (GLM-5.3-Flash). For another Modal model:
+#   --model openai/<model name from Modal request example> -k base_url <service URL>/v1
+#   and add the service host to egress_allowlist below.
+# The "openai/" prefix tells litellm to speak the OpenAI protocol; the rest is the endpoint's model id.
 name: modal-mini
 install_cmd: bash setup.sh
 run_cmd: >-
@@ -15,15 +13,15 @@ final_output: /logs/mini_swe_agent
 output_artifacts:
   - {path: mini_swe_agent/trajectory.json, source: /logs/mini_swe_agent/trajectory.json, required: false}
   - {path: mini_swe_agent/summary.json, source: /logs/mini_swe_agent/summary.json, required: false}
-# RevBench task sandboxes have no network; open the model endpoints for the agent.
+# RevBench task sandboxes have no network; open the model endpoint for the agent.
 egress_allowlist:
-  - ai-gateway.vercel.sh
+  - aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct
 secrets:
   OPENAI_API_KEY: modal-model-key
 defaults:
-  model: {type: str, required: true, description: "litellm model name, e.g. openai/<modal-model-name>"}
+  model: {type: str, required: false, default: "openai/nvidia/GLM-5.3-Flash-NVFP4", description: "litellm model name: openai/<endpoint model id>"}
 kwargs:
-  base_url: {type: str, required: false, default: "", description: "OpenAI-compatible base URL ending in /v1 (Modal Model API service URL + /v1)"}
+  base_url: {type: str, required: false, default: "https://aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1", description: "OpenAI-compatible base URL ending in /v1"}
   config: {type: str, required: false, default: "mini.yaml", description: "mini-swe-agent config"}
   cost_limit: {type: str, required: false, default: "0", description: "USD; 0 disables (litellm has no prices for Modal models)"}
   step_limit: {type: str, required: false, default: "150", description: "Max agent steps"}
