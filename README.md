@@ -28,7 +28,7 @@ them. Run `./scripts/fetch_revbench.sh` once. It clones commit `12742c0` into `r
 change: in `tasks/run-team-forecast-call/environment/evidence/`, two files are renamed from `1:1` to `1-1`,
 because the Valkyrie Tracker rejects `:` in filenames. Nothing referenced those names.
 It also runs `scripts/set_judge.py`: the 35 tasks with an LLM judge call our Modal model (GLM-5.3-Flash) with the
-org secret `modal-model-key`, instead of upstream's `gpt-5.5`, so everything runs on Modal credits. Scores are
+org secret `simon-model-key` (Simon's Modal workspace `dec26-hackathon`, separate rate limit from the Echo runs), instead of upstream's `gpt-5.5`, so everything runs on Modal credits. Scores are
 therefore not comparable to published RevenueBench numbers. `prepare-weekly-forecast` is graded by code only.
 To judge with gpt-5.5 via Vercel instead, see the docstring in `scripts/set_judge.py`.
 
@@ -44,7 +44,7 @@ valk org use cornell-frontier      # our team org (Aryan is admin)
 
 Shared org state in `cornell-frontier` (already done once for everyone):
 - Sandbox provider: `modal` -> secret `modal-credentials`
-- Model secret: `modal-model-key` (Modal proxy token for the GLM / Kimi endpoints)
+- Model secrets: `modal-model-key` (Aryan's endpoints, used by `echo-agent`), `simon-model-key` (Simon's GLM-5.3-Flash endpoint, used by `modal-mini` and the RevBench judge)
 - Datasets: `echo/...` (Echo Chamber), `revenuebench/core` (36 unmodified RevBench tasks)
 - Agents: `echo-agent`, `modal-mini`
 
@@ -72,7 +72,7 @@ valk secret set modal-model-key   # paste wk-...ws-... joined by a period: wk-XX
 valk run start --agent oracle --dataset revenuebench/core --provider modal \
   --task-ids size-pipeline-coverage --concurrency 1 --follow
 
-# Real model: modal-mini defaults to our Modal GLM-5.3-Flash endpoint and the modal-model-key secret
+# Real model: modal-mini defaults to Simon's Modal GLM-5.3-Flash endpoint and the simon-model-key secret
 valk run start --agent modal-mini --dataset revenuebench/core --provider modal \
   --task-ids size-pipeline-coverage --concurrency 1 --follow
 

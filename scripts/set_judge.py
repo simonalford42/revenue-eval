@@ -1,7 +1,7 @@
 """Point every RevBench task's LLM judge at an OpenAI-compatible endpoint. Idempotent.
 
-Default: the team's Modal Model API (GLM-5.3-Flash), authenticated with the Valkyrie org secret
-modal-model-key (Modal Proxy Token as wk-...ws-... joined by a period).
+Default: Simon's Modal Model API (GLM-5.3-Flash, workspace dec26-hackathon), authenticated with the Valkyrie org secret
+simon-model-key (Modal Proxy Token as wk-...ws-... joined by a period).
 
 Upstream RevBench judges with openai/gpt-5.5; scores with another judge are not comparable to published ones.
 To use gpt-5.5 via Vercel AI Gateway instead:
@@ -15,9 +15,9 @@ from urllib.parse import urlparse
 
 p = argparse.ArgumentParser()
 p.add_argument("tasks")
-p.add_argument("--base-url", default="https://aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1")
+p.add_argument("--base-url", default="https://dec26-hackathon--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1")
 p.add_argument("--model", default="nvidia/GLM-5.3-Flash-NVFP4")
-p.add_argument("--key-secret", default="modal-model-key")
+p.add_argument("--key-secret", default="simon-model-key")
 a = p.parse_args()
 host = urlparse(a.base_url).hostname
 

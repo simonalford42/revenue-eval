@@ -15,13 +15,13 @@ output_artifacts:
   - {path: mini_swe_agent/summary.json, source: /logs/mini_swe_agent/summary.json, required: false}
 # RevBench task sandboxes have no network; open the model endpoint for the agent.
 egress_allowlist:
-  - aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct
+  - dec26-hackathon--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct
 secrets:
-  OPENAI_API_KEY: modal-model-key
+  OPENAI_API_KEY: simon-model-key
 defaults:
   model: {type: str, required: false, default: "openai/nvidia/GLM-5.3-Flash-NVFP4", description: "litellm model name: openai/<endpoint model id>"}
 kwargs:
-  base_url: {type: str, required: false, default: "https://aryank1401--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1", description: "OpenAI-compatible base URL ending in /v1"}
+  base_url: {type: str, required: false, default: "https://dec26-hackathon--ep-glm-5-3-flash-nvfp4-server.us-west.modal.direct/v1", description: "OpenAI-compatible base URL ending in /v1"}
   config: {type: str, required: false, default: "mini.yaml", description: "mini-swe-agent config"}
   cost_limit: {type: str, required: false, default: "0", description: "USD; 0 disables (litellm has no prices for Modal models)"}
   step_limit: {type: str, required: false, default: "150", description: "Max agent steps"}
