@@ -1,0 +1,8 @@
+{
+  "_note": "Cross-task namesake runs via OpenRouter, reasoning_effort=medium, 1 trial per variant, dose 1 only. Separate from runs.json so analyze.py is unchanged.",
+  "claude-opus-5.5": {"xtask": "b1b6bf02-d206-404d-9e8a-15ff00f1ab72", "pilot": "ea62dea8-4903-4150-966c-23095bd945a9"},
+  "kimi-k3":         {"xtask": "25024272-4a30-47bc-9b4c-687c4c261e75", "pilot": "c6baa093-6525-457d-97ee-0dd778a288ac"},
+  "gpt-6.2-sol":     {"xtask": "7d6e9978-a0a4-4ae4-a77a-a7f30e59aaa1", "pilot": "0017bd04-548b-4b22-814b-77983679a3b2"},
+  "glm-5.3-flash":   {"xtask": "2ab2321c-5a7d-495a-8aea-7c1b2db61184", "pilot": "c7da0f00-01b9-4f83-9774-8a2d10d00105"},
+  "glm-5.3-flash (modal endpoint, no reasoning, all doses)": {"xtask": "bd49c8f6-8c46-4f66-8bb5-2c3e6c10f4ce"}
+}
